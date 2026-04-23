@@ -1,0 +1,184 @@
+/* JAVITAS KEZDETE */
+/* Töröljük a régi, felesleges szabályokat (pl. body, a, h1), 
+   mert azokat már kezeli az index.css.
+   Helyette egy tiszta, flexbox alapú elrendezést építünk. */
+
+/* A teljes játék konténere 
+   Ez lesz a fő flex-konténer, ami függőlegesen rendezi a 3 fő részt. */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Töltse ki a teljes képernyő magasságot */
+  width: 100vw; /* Töltse ki a teljes képernyő szélességet */
+  background-color: #333; /* Háttérszín a biztonság kedvéért */
+}
+
+/* Fejléc */
+.header {
+  flex-shrink: 0; /* Ne zsugorodjon */
+  padding: 10px;
+  background-color: #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #555;
+  box-sizing: border-box;
+  /* TÖRÖLVE: position: fixed és a kapcsolódó felesleges szabályok */
+}
+
+/* Fő tartalom (térkép és oldalsávok)
+   Ez egy növekvő flex-konténer, ami vízszintesen rendezi a 3 belső részt. */
+.main-content {
+  flex-grow: 1; /* Töltse ki a maradék helyet a fejléc és a lábléc között */
+  display: flex;
+  flex-direction: row; /* Vízszintes elrendezés */
+  overflow: hidden; /* Ne lógjon ki a tartalom */
+  /* TÖRÖLVE: height, margin-top, position */
+}
+
+/* JAVITAS KEZDETE */
+/* Ezeket a szabályokat innen töröljük,
+   mert közvetlenül a komponensekbe helyezzük őket. */
+/*
+.player-a-panel,
+.player-b-panel {
+  flex-shrink: 0;
+  width: 15%;
+  min-width: 200px;
+  padding: 1em;
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  color: #213547;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.map-area {
+  flex-grow: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+*/
+/* JAVITAS VEGE */
+
+
+/* Lábléc
+   Ez is egy fix méretű (nem zsugorodó) elem a container alján. */
+.footer {
+  flex-shrink: 0; /* Ne zsugorodjon */
+  background-color: #1a1a1a;
+  padding: 10px;
+  border-top: 2px solid #555;
+
+  /* Flexbox használata a menük egymás melletti rendezéséhez */
+  display: flex;
+  flex-direction: row; /* Elemek egymás mellett */
+  justify-content: center; /* Középre igazítás */
+  align-items: flex-start; /* Tetejére igazítás */
+  flex-wrap: wrap; /* Tördelés, ha nem fér ki */
+  gap: 15px; /* Térköz a menük között */
+  min-height: 100px; /* Adunk neki egy minimális magasságot */
+  box-sizing: border-box;
+  /* TÖRÖLVE: height, margin-top, position */
+}
+
+/* Az egyes menük a láblécben */
+.build-menu,
+.footer-menu {
+  background-color: #2c2c2c;
+  padding: 10px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  /* A margin-top: 0 !important; már nem szükséges, de nem árt */
+  margin-top: 0 !important;
+}
+
+.build-menu h3 {
+  margin-top: 0;
+  font-size: 1em;
+  color: #eee;
+}
+
+/* A gombok a build-menüben */
+.build-menu div {
+  display: flex;
+  gap: 10px;
+}
+
+.build-menu button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background-color: #4CAF50; /* Zöld */
+  color: white;
+  font-weight: bold;
+}
+
+/* A Mégsem gomb */
+.build-menu button[style*="f44336"] {
+  background-color: #f44336 !important; /* Piros */
+}
+
+/* A gombok a többi menüben (pl. egységképzés) */
+.footer-menu button {
+  background-color: #555;
+  color: white;
+  margin: 0 5px;
+  border-radius: 6px;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.footer-menu button:disabled {
+  background-color: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+/* JAVITAS VEGE */
+
+.entity-hover-card {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translate(-50%, -115%);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  min-width: 150px;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+  backdrop-filter: blur(2px);
+}
+
+.entity-hover-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.entity-hover-name {
+  font-weight: 700;
+}
+
+.entity-hover-owner {
+  opacity: 0.85;
+  font-size: 11px;
+}
+
+.entity-hover-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 8px;
+}

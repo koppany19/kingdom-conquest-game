@@ -57,6 +57,7 @@ Since this was a collaborative team effort, strict architectural planning was re
 
 ### 1. Use Case Diagram
 Illustrates the player's ability to manage units, gather resources, build, and attack.
+<<<<<<< HEAD
 *(Insert Use Case Image Here: `![Use Case Diagram](./path/to/usecase.png)`)*
 
 ### 2. Component & Package Diagrams
@@ -69,3 +70,15 @@ The core object-oriented design mapping out units, buildings, and the grid syste
 
 ---
 *Created as a university team project.*
+=======
+*(Insert Use Case Image Here: `![Use Case Diagram](userStory.png`)*
+
+
+### 2. Class Diagram
+The core object-oriented design mapping out units, buildings, and the grid system.
+*(Insert Class Diagram Image Here: `![Class Diagram](vegleges.drawio.svg)`)*
+
+---
+*Created as a university team project.*
+
+>>>>>>> c90e1f3 (project added)

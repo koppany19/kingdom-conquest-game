@@ -1,0 +1,20 @@
+image: node:20
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+pages:
+  stage: deploy
+  script:
+    - npm ci
+    - echo "=== Debug tree ==="
+    - ls -la src/entities/buildings/ResourceSite || true
+    - ls -la src/entities/buildings/ResourceSite/GoldMine || true
+    - git ls-files | grep -i 'entities/buildings/ResourceSite/GoldMine' || true
+    - npm run build
+    - mkdir -p public
+    - cp -r dist/* public/
+    - cp public/index.html public/404.html
+    - npm run test -- --coverage
